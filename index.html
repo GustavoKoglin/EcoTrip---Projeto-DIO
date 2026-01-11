@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrip Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <span class="leaf-icon">🌿</span>
+                <h1>Calculadora de Emissão de CO₂</h1>
+            </div>
+            <p class="subtitle">Calcule as emissões de CO₂ das suas viagens e contribua para um planeta mais sustentável</p>
+        </header>
+
+        <!-- Main Card -->
+        <section class="card input-card">
+            <!-- Inputs -->
+            <div class="form-group position-relative">
+                <label for="origin">Origem</label>
+                <input type="text" id="origin" placeholder="Digite a cidade de origem" autocomplete="off">
+                <ul id="origin-suggestions" class="suggestions-list hidden"></ul>
+            </div>
+
+            <div class="form-group position-relative">
+                <label for="destination">Destino</label>
+                <input type="text" id="destination" placeholder="Digite a cidade de destino" autocomplete="off">
+                <ul id="destination-suggestions" class="suggestions-list hidden"></ul>
+            </div>
+
+            <div class="form-group">
+                <label for="distance">Distância (km)</label>
+                <input type="number" id="distance" placeholder="0" disabled>
+                <p class="hint" id="distance-hint">A distância será preenchida automaticamente</p>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="manual-distance">
+                <label for="manual-distance">Inserir distância manualmente</label>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="section-label">Meio de Transporte</p>
+            <div class="transport-options">
+                <div class="transport-option" data-transport="bike">
+                    <div class="icon">🚲</div>
+                    <span>Bicicleta</span>
+                </div>
+                <div class="transport-option active" data-transport="car">
+                    <div class="icon">🚗</div>
+                    <span>Carro</span>
+                </div>
+                <div class="transport-option" data-transport="bus">
+                    <div class="icon">🚌</div>
+                    <span>Ônibus</span>
+                </div>
+                <div class="transport-option" data-transport="truck">
+                    <div class="icon">🚚</div>
+                    <span>Caminhão</span>
+                </div>
+                <div class="transport-option" data-transport="plane">
+                    <div class="icon">✈️</div>
+                    <span>Avião</span>
+                </div>
+                <div class="transport-option" data-transport="train">
+                    <div class="icon">🚂</div>
+                    <span>Trem</span>
+                </div>
+            </div>
+            
+            <button id="calculate-btn" class="primary-btn">Calcular Emissão</button>
+        </section>
+
+        <!-- Results Section -->
+        <section id="result-section" class="card result-card hidden">
+            <h2>Resultados da Emissão</h2>
+            
+            <div class="result-item">
+                <div class="result-icon">🗺️</div>
+                <div class="result-content">
+                    <h3>Rota</h3>
+                    <p id="route-display">São Paulo, SP ➝ Rio de Janeiro, RJ</p>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="result-icon">📏</div>
+                <div class="result-content">
+                    <h3>Distância</h3>
+                    <p id="distance-display">430 km</p>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="result-icon">🌿</div>
+                <div class="result-content">
+                    <h3>Emissão de CO₂</h3>
+                    <p id="emission-display">51,60 kg</p>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="result-icon">🚗</div>
+                <div class="result-content">
+                    <h3>Meio de Transporte</h3>
+                    <p id="transport-display">Carro</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Desenvolvido com ❤️ para a DIO | Projeto GitHub Copilot do Pablo</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/routes-data.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
